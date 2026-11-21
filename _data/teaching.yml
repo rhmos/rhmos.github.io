@@ -63,6 +63,14 @@
           file: /assets/files/transform-methods/lecture-3-handwritten.pdf
         - title: Lecture 4
           file: /assets/files/transform-methods/lecture-4-handwritten.pdf
+        - title: Lecture 5
+          file: /assets/files/transform-methods/lecture-5-handwritten.pdf
+        - title: Lecture 6
+          file: /assets/files/transform-methods/lecture-6-handwritten.pdf
+        - title: Lecture 7
+          file: /assets/files/transform-methods/lecture-7-handwritten.pdf
+        - title: Lecture 8
+          file: /assets/files/transform-methods/lecture-8-handwritten.pdf
       sheets:
         - title: Problem sheet 1
           file: /assets/files/transform-methods/problem-sheet-1.pdf
