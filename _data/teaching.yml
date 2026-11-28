@@ -78,6 +78,12 @@
           file: /assets/files/transform-methods/lecture-7-handwritten.pdf
         - title: Lecture 8
           file: /assets/files/transform-methods/lecture-8-handwritten.pdf
+        - title: Lecture 9
+          file: /assets/files/transform-methods/lecture-9-handwritten.pdf
+        - title: Lecture 10
+          file: /assets/files/transform-methods/lecture-10-handwritten.pdf
+        - title: Lecture 11
+          file: /assets/files/transform-methods/lecture-11-handwritten.pdf
       widgets:
         - title: Convolution explorer
           file: /assets/widgets/transform-methods/convolution-explorer.html

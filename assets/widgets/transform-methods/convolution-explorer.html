@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-saved=""><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap"><link rel="stylesheet" href="../widget-theme.css"><script src="../widget-theme.js"></script><title>Convolution explorer</title><meta name="viewport" content="width=device-width, initial-scale=1"><link id="icon-font" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.42.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link id="icon-font" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.42.0/dist/tabler-icons.min.css"></noscript><style>
+<html data-saved=""><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap"><link rel="stylesheet" href="../widget-theme.css"><script src="../widget-theme.js"></script><!-- TEST: KaTeX typesets the maths as LaTeX --><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><title>Convolution explorer</title><meta name="viewport" content="width=device-width, initial-scale=1"><link id="icon-font" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.42.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'"><noscript><link id="icon-font" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.42.0/dist/tabler-icons.min.css"></noscript><style>
 :root{--font-anthropic-sans:"anthropic-sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;--font-anthropic-serif:"anthropic-serif", ui-serif, Georgia, "Times New Roman", serif}
 :root {
   --radius: calc(0.5rem * var(--cds-rem-scale, 1));
@@ -3386,6 +3386,9 @@ body[data-not-sent] > #vis-container ~ #not-sent {
 .cv-plot{position:relative;width:100%}
 .cv-plot canvas{display:block;width:100%}
 .cv-num{font-variant-numeric:tabular-nums;color:var(--text-primary)}
+/* TEST: LaTeX maths. Numbers that change with the slider use KaTeX's own font, to match. */
+.katex{font-size:1.12em}
+.has-tex .cv-num,.has-tex #tout{font-family:KaTeX_Main,"Times New Roman",serif;font-size:1.08em}
 </style>
 <div style="display:flex;align-items:center;gap:12px;margin:0 0 14px;padding-top:0.5rem">
   <label for="ex" style="font-size:14px;color:var(--text-secondary)">Example</label>
@@ -3400,25 +3403,25 @@ body[data-not-sent] > #vis-container ~ #not-sent {
 <div class="cv-row">
   <label><input type="checkbox" id="sf" checked=""><span class="cv-sw" style="border-top-color:#2a78d6"></span><span id="lf">f(u) = e<sup>−u</sup>, u ≥ 0</span></label>
   <label><input type="checkbox" id="sg0"><svg width="18" height="6" aria-hidden="true"><line x1="0" y1="3" x2="18" y2="3" stroke="#eb6834" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="6 2 1.5 2"></line></svg><span id="lg0">g(u) = u on [0, 1], unshifted</span></label>
-  <label><input type="checkbox" id="sg" checked=""><span class="cv-sw" style="border-top-color:#eb6834;border-top-style:dashed"></span><span id="lg">g(t − u), shifted and flipped</span></label>
-  <label><input type="checkbox" id="sp" checked=""><span class="cv-sw" style="border-top-color:#6250d6;border-top-style:dotted;border-top-width:3px"></span>f(u) g(t − u)</label>
+  <label><input type="checkbox" id="sg" checked=""><span class="cv-sw" style="border-top-color:#eb6834;border-top-style:dashed"></span><span id="lg"><span data-tex="g(t-u)">g(t − u)</span>, shifted and flipped</span></label>
+  <label><input type="checkbox" id="sp" checked=""><span class="cv-sw" style="border-top-color:#6250d6;border-top-style:dotted;border-top-width:3px"></span><span data-tex="f(u)\,g(t-u)">f(u) g(t − u)</span></label>
   <label><input type="checkbox" id="ss" checked=""><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:rgba(27,175,122,0.35)"></span><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:rgba(227,73,72,0.3);margin-left:-2px"></span>Shade area (+ / −)</label>
-  <label><input type="checkbox" id="s1"><span class="cv-sw" style="border-top-color:#8a919b;border-top-style:dashed;border-top-width:1px"></span>Level y = 1</label>
+  <label><input type="checkbox" id="s1"><span class="cv-sw" style="border-top-color:#8a919b;border-top-style:dashed;border-top-width:1px"></span><span>Level <span data-tex="y = 1">y = 1</span></span></label>
 </div>
 <div style="display:flex;align-items:center;gap:12px;margin:0 0 8px">
-  <label for="tt" style="font-size:14px;color:var(--text-secondary)">Shift t</label>
+  <label for="tt" style="font-size:14px;color:var(--text-secondary)">Shift <span data-tex="t">t</span></label>
   <input type="range" id="tt" min="-1.5" max="5" step="0.01" value="1.4" style="flex:1">
   <span id="tout" style="font-size:14px;font-weight:500;min-width:48px;text-align:right;font-variant-numeric:tabular-nums">1.40</span>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;margin:0 0 4px;font-size:14px;color:var(--text-secondary)">
-  <span>(f ∗ g)(t) = <span id="val" class="cv-num" style="font-weight:500">0</span></span>
+  <span><span data-tex="(f \ast g)(t) =">(f ∗ g)(t) =</span> <span id="val" class="cv-num" style="font-weight:500">0</span></span>
   <span id="wrapPN">positive <span id="ap" class="cv-num" style="color:var(--text-success)">0</span> · negative <span id="an" class="cv-num" style="color:var(--text-danger)">0</span></span>
   <span>max product <span id="pm" class="cv-num">0</span></span>
   <span>overlap <span id="ov" class="cv-num"></span></span>
   <span id="wrapX">product above both curves <span id="ab" class="cv-num"></span></span>
 </div>
 <div class="cv-plot" style="height:280px"><canvas id="c1" role="img" aria-label="Plot over u of f(u), the flipped and shifted g(t−u), optionally the unshifted g(u), and their product, with positive area shaded green and negative area shaded red">f, g and their product versus u.</canvas></div>
-<div style="font-size:13px;color:var(--text-secondary);margin:12px 0 4px">Result (f ∗ g)(t) as a function of t</div>
+<div style="font-size:13px;color:var(--text-secondary);margin:12px 0 4px">Result <span data-tex="(f \ast g)(t)">(f ∗ g)(t)</span> as a function of <span data-tex="t">t</span></div>
 <div class="cv-plot" style="height:190px"><canvas id="c2" role="img" aria-label="Plot of the convolution (f∗g)(t) versus t for the selected example, with a marker at the current shift">Convolution result versus t.</canvas></div>
 <script>
 (function(){
@@ -3426,15 +3429,34 @@ const PI=Math.PI,INF=Infinity;
 const box=(a,b)=>x=>(x>=a&&x<=b)?1:0;
 const EX=[
  {F:x=>x>=0?Math.exp(-x):0,G:x=>(x>=0&&x<=1)?x:0,fs:[0,INF],gs:[0,1],T0:-1.5,T1:5,t:1.4,y:[-0.08,1.15],ty:[0.5,1],lvl:false,
-  lf:'f(u) = e<sup>−u</sup>, u ≥ 0',lg0:'g(u) = u on [0, 1], unshifted'},
+  lf:'f(u) = e<sup>−u</sup>, u ≥ 0',lg0:'g(u) = u on [0, 1], unshifted',
+  lfT:String.raw`$f(u) = e^{-u},\ u \ge 0$`,lg0T:String.raw`$g(u) = u$ on $[0, 1]$, unshifted`},
  {F:x=>x>=0?Math.exp(-x):0,G:x=>(x>=0&&x<=2)?Math.sin(PI*x):0,fs:[0,INF],gs:[0,2],T0:-1.5,T1:5,t:1.6,y:[-1.15,1.15],ty:[-1,-0.5,0.5,1],lvl:false,
-  lf:'f(u) = e<sup>−u</sup>, u ≥ 0',lg0:'g(u) = sin(πu) on [0, 2], unshifted'},
+  lf:'f(u) = e<sup>−u</sup>, u ≥ 0',lg0:'g(u) = sin(πu) on [0, 2], unshifted',
+  lfT:String.raw`$f(u) = e^{-u},\ u \ge 0$`,lg0T:String.raw`$g(u) = \sin(\pi u)$ on $[0, 2]$, unshifted`},
  {F:x=>x>=0?3*x*x*Math.exp(-x):0,G:x=>(x>=0&&x<=2)?2-x:0,fs:[0,INF],gs:[0,2],T0:-1,T1:9,t:2.6,y:[-0.12,3.4],ty:[1,2,3],lvl:true,
-  lf:'f(u) = 3u²e<sup>−u</sup>, u ≥ 0',lg0:'g(u) = 2 − u on [0, 2], unshifted'},
+  lf:'f(u) = 3u²e<sup>−u</sup>, u ≥ 0',lg0:'g(u) = 2 − u on [0, 2], unshifted',
+  lfT:String.raw`$f(u) = 3u^2 e^{-u},\ u \ge 0$`,lg0T:String.raw`$g(u) = 2 - u$ on $[0, 2]$, unshifted`},
  {F:box(-1,1),G:box(-1,1),fs:[-1,1],gs:[-1,1],T0:-3.5,T1:3.5,t:-0.8,y:[-0.1,1.3],ty:[0.5,1],lvl:false,isBox:true,
-  lf:'f(u) = 1<sub>[−1, 1]</sub>(u)',lg0:'g(u) = 1<sub>[−1, 1]</sub>(u), unshifted'},
+  lf:'f(u) = 1<sub>[−1, 1]</sub>(u)',lg0:'g(u) = 1<sub>[−1, 1]</sub>(u), unshifted',
+  lfT:String.raw`$f(u) = \mathbf{1}_{[-1,1]}(u)$`,lg0T:String.raw`$g(u) = \mathbf{1}_{[-1,1]}(u)$, unshifted`},
  {F:box(-1,1),G:box(-0.5,0.5),fs:[-1,1],gs:[-0.5,0.5],T0:-3,T1:3,t:0.9,y:[-0.1,1.3],ty:[0.5,1],lvl:false,isBox:true,
-  lf:'f(u) = 1<sub>[−1, 1]</sub>(u)',lg0:'g(u) = 1<sub>[−½, ½]</sub>(u), unshifted'}];
+  lf:'f(u) = 1<sub>[−1, 1]</sub>(u)',lg0:'g(u) = 1<sub>[−½, ½]</sub>(u), unshifted',
+  lfT:String.raw`$f(u) = \mathbf{1}_{[-1,1]}(u)$`,lg0T:String.raw`$g(u) = \mathbf{1}_{[-1/2,\,1/2]}(u)$, unshifted`}];
+// TEST: LaTeX maths with KaTeX. Text between $…$ is typeset; without KaTeX (offline) the plain
+// labels show instead.
+const K=window.katex;
+const tex=s=>K.renderToString(s.replace(/−/g,'-'),{throwOnError:false});
+const texHTML=s=>s.replace(/\$([^$]+)\$/g,(m,t)=>tex(t));
+if(K){document.documentElement.classList.add('has-tex');
+  document.querySelectorAll('[data-tex]').forEach(n=>{n.innerHTML=tex(n.dataset.tex);});}
+const setMath=(n,s,plain)=>{if(K)n.innerHTML=tex(s);else n.textContent=plain;};
+// Plot labels in the same fonts: letters in KaTeX's maths italic, everything else upright
+const MF='italic 13px KaTeX_Math, "Times New Roman", serif',NF='12px KaTeX_Main, "Times New Roman", serif';
+function mtext(x,s,X,Y,align){x.save();const seg=s.match(/[A-Za-z]+|[^A-Za-z]+/g),fo=seg.map(p=>/[A-Za-z]/.test(p)?MF:NF);
+  let w=0;seg.forEach((p,i)=>{x.font=fo[i];w+=x.measureText(p).width;});
+  let at=align==='right'?X-w:align==='center'?X-w/2:X;x.textAlign='left';
+  seg.forEach((p,i)=>{x.font=fo[i];x.fillText(p,at,Y);at+=x.measureText(p).width;});x.restore();}
 let EI=0,E=EX[0];
 const el=id=>document.getElementById(id);
 const pr=(t,u)=>E.F(u)*E.G(t-u);
@@ -3461,14 +3483,14 @@ function setup(cv){const r=cv.parentElement.getBoundingClientRect(),d=window.dev
 function axes(o,y0,y1,lab,ticksY){const {x,w,h}=o;const L=40,R=10,T=8,B=26,T0=E.T0,T1=E.T1;
   const sx=v=>L+(v-T0)/(T1-T0)*(w-L-R),sy=v=>T+(y1-v)/(y1-y0)*(h-T-B);
   const grid=dark()?'#262a30':'#d3d6db',base=dark()?'#3a3f47':'#b4b9c0',mut=css('--text-muted')||'#8a919b';
-  x.clearRect(0,0,w,h);x.lineWidth=1;x.font='11px sans-serif';x.fillStyle=mut;
+  x.clearRect(0,0,w,h);x.lineWidth=1;x.font=NF;x.fillStyle=mut;
   x.strokeStyle=grid;x.textAlign='right';x.textBaseline='middle';
   ticksY.forEach(v=>{x.beginPath();x.moveTo(L,sy(v));x.lineTo(w-R,sy(v));x.stroke();x.fillText(tick(v),L-6,sy(v));});
   x.strokeStyle=base;x.beginPath();x.moveTo(L,sy(0));x.lineTo(w-R,sy(0));x.stroke();
   x.beginPath();x.moveTo(sx(0),T);x.lineTo(sx(0),h-B);x.stroke();
   x.textAlign='center';x.textBaseline='top';
   for(let v=Math.ceil(T0);v<=T1-0.6;v++)x.fillText(tick(v),sx(v),h-B+6);
-  x.textAlign='right';x.fillText(lab,w-R,h-B+6);
+  mtext(x,lab,w-R,h-B+5,'right');
   return {sx,sy,T,L,R,w,y0,y1};}
 function curve(x,sx,sy,fn,col,dash,lw,alpha){x.save();x.strokeStyle=col;x.globalAlpha=alpha||1;x.lineWidth=lw||2;x.lineJoin='round';x.lineCap='round';x.setLineDash(dash||[]);
   x.beginPath();const N=1000;let prev=null;for(let i=0;i<=N;i++){const v=E.T0+(E.T1-E.T0)*i/N,y=fn(v);
@@ -3479,15 +3501,15 @@ function shade(x,sx,sy,a,b,fn,clip,col){x.save();x.fillStyle=col;x.beginPath();x
   x.lineTo(sx(b),sy(0));x.closePath();x.fill();x.restore();}
 function level1(x,ax){if(ax.y1<1.02)return;x.save();x.strokeStyle='#8a919b';x.setLineDash([4,4]);x.lineWidth=1;
   x.beginPath();x.moveTo(ax.L,ax.sy(1));x.lineTo(ax.w-ax.R,ax.sy(1));x.stroke();
-  x.fillStyle=css('--text-secondary')||'#565d68';x.font='11px sans-serif';x.textAlign='right';x.textBaseline='bottom';x.fillText('y = 1',ax.w-ax.R-2,ax.sy(1)-2);x.restore();}
+  x.fillStyle=css('--text-secondary')||'#565d68';x.textBaseline='bottom';mtext(x,'y = 1',ax.w-ax.R-2,ax.sy(1)-2,'right');x.restore();}
 function draw(){
   const t=parseFloat(el('tt').value);el('tout').textContent=sgn(t,2);
   const q=parts(t),v=q[0]+q[1];
   el('val').textContent=sgn(v,4);el('ap').textContent=q[0].toFixed(4);el('an').textContent=sgn(q[1],4);el('pm').textContent=sgn(q[2],3);
   const ov=overlap(t),a=ov[0],b=ov[1];
-  el('ov').textContent=b>a?('u ∈ ['+sgn(a,2)+', '+sgn(b,2)+']'):'none';
+  if(b>a)setMath(el('ov'),'u \\in ['+sgn(a,2)+', '+sgn(b,2)+']','u ∈ ['+sgn(a,2)+', '+sgn(b,2)+']');else el('ov').textContent='none';
   const ab=EI===2?above(t):null;
-  if(EI===2)el('ab').textContent=ab?('on u ∈ ['+sgn(ab[0],2)+', '+sgn(ab[1],2)+']'):'nowhere';
+  if(EI===2){if(ab){const r='['+sgn(ab[0],2)+', '+sgn(ab[1],2)+']';el('ab').innerHTML=K?'on '+tex('u \\in '+r):'on u ∈ '+r;}else el('ab').textContent='nowhere';}
   const prc=dark()?C.pd:C.p;
   const o=setup(el('c1')),x=o.x,ax=axes(o,E.y[0],E.y[1],'u',E.ty),sx=ax.sx,sy=ax.sy;
   const gs=u=>E.G(t-u),p=u=>pr(t,u);
@@ -3500,7 +3522,7 @@ function draw(){
   if(el('sf').checked)curve(x,sx,sy,E.F,C.f,[],2);
   if(el('sg').checked){curve(x,sx,sy,gs,C.g,[6,4],2);
     x.save();x.strokeStyle=C.g;x.setLineDash([2,3]);x.lineWidth=1;x.beginPath();x.moveTo(sx(t),sy(E.y[0]));x.lineTo(sx(t),ax.T);x.stroke();
-    x.fillStyle=css('--text-secondary')||'#565d68';x.font='11px sans-serif';x.textAlign='left';x.textBaseline='top';x.fillText('u = t',sx(t)+4,ax.T+2);x.restore();}
+    x.fillStyle=css('--text-secondary')||'#565d68';x.textBaseline='top';mtext(x,'u = t',sx(t)+4,ax.T+2,'left');x.restore();}
   if(el('sp').checked)curve(x,sx,sy,p,prc,[1,4],3);
   const o2=setup(el('c2')),x2=o2.x,ax2=axes(o2,E.r[0],E.r[1],'t',E.rt);
   if(el('s1').checked)level1(x2,ax2);
@@ -3511,7 +3533,7 @@ function draw(){
   x2.fillStyle=v>=0?'#1baf7a':'#e34948';x2.strokeStyle=css('--surface-1')||'#fff';x2.lineWidth=2;x2.beginPath();x2.arc(ax2.sx(t),ax2.sy(v),5,0,7);x2.fill();x2.stroke();x2.restore();
 }
 function choose(i){const e=EX[i];prep(e);E=e;EI=i;
-  el('lf').innerHTML=e.lf;el('lg0').innerHTML=e.lg0;
+  el('lf').innerHTML=K?texHTML(e.lfT):e.lf;el('lg0').innerHTML=K?texHTML(e.lg0T):e.lg0;
   const s=el('tt');s.min=e.T0;s.max=e.T1;s.value=e.t;
   el('s1').checked=e.lvl;el('wrapPN').style.display=i===1?'':'none';el('wrapX').style.display=i===2?'':'none';draw();}
 el('ex').addEventListener('change',()=>choose(+el('ex').value));
@@ -3520,5 +3542,7 @@ window.addEventListener('resize',draw);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
 el('ex').value='0';el('sg0').checked=false;
 choose(0);
+// Redraw once KaTeX's fonts have arrived, so the plot labels use them
+if(K&&document.fonts)Promise.all([document.fonts.load(MF),document.fonts.load(NF)]).then(draw,()=>{});
 })();
 </script></div></body></html>
