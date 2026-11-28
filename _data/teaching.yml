@@ -11,6 +11,13 @@
 #   notes        – optional path to lecture notes, e.g. /assets/files/course/lecture-notes.pdf
 #   handwritten  – optional list of handwritten lecture notes, each with a title and a file path,
 #                  offered as a dropdown with a download button
+#   widgets      – optional list of interactive pages (HTML files), each with a title and a file
+#                  path, offered as a dropdown with a button that opens the widget in a new tab.
+#                  Add <meta name="robots" content="noindex, nofollow"> to each file's <head> to
+#                  keep it out of search engines, like the rest of the site. To give it the
+#                  site's colours, fonts and light/dark theme, also link ../widget-theme.css and
+#                  ../widget-theme.js there (see assets/widgets/), and start the page with
+#                  <p class="widget-course">…</p><h1 class="widget-title">…</h1> for its title.
 #   sheets       – optional list of problem sheets, each with a title and a file path, and
 #                  optionally a solutions path for the sheet with solutions. If any sheet has
 #                  one, a "Solutions" switch appears above the list (off by default).
@@ -71,6 +78,13 @@
           file: /assets/files/transform-methods/lecture-7-handwritten.pdf
         - title: Lecture 8
           file: /assets/files/transform-methods/lecture-8-handwritten.pdf
+      widgets:
+        - title: Convolution explorer
+          file: /assets/widgets/transform-methods/convolution-explorer.html
+        - title: Delta approximations
+          file: /assets/widgets/transform-methods/delta-approximations.html
+        - title: LTI system explorer
+          file: /assets/widgets/transform-methods/lti-explorer.html
       sheets:
         - title: Problem sheet 1
           file: /assets/files/transform-methods/problem-sheet-1.pdf

@@ -1,0 +1,105 @@
+/* ---------------------------------------------------------------
+   The site's colours and fonts for the course widgets. Each widget
+   links this file and widget-theme.js, which sets data-theme on <html>.
+   The colours copy those at the top of assets/css/style.css: change
+   them there and here together.
+   The selectors are deliberately specific, so they win over the
+   widget's own styles wherever it sits in the page.
+   --------------------------------------------------------------- */
+html:root[data-theme="light"] {
+  color-scheme: light;
+  --w-bg: #e8e9eb;
+  --w-card: #f2f3f4;
+  --w-text: #1d1f23;
+  --w-muted: #565d68;
+  --w-rule: #d3d6db;
+  --w-rule-strong: #b9bec5;
+  --w-accent: #a8325f;
+  --w-accent-soft: #f4d6e1;
+}
+html:root[data-theme="dark"] {
+  color-scheme: dark;
+  --w-bg: #15171b;
+  --w-card: #21252b;
+  --w-text: #e6e4df;
+  --w-muted: #9aa1ac;
+  --w-rule: #2e3239;
+  --w-rule-strong: #3e434b;
+  --w-accent: #8fb8e3;
+  --w-accent-soft: #233041;
+}
+
+html:root[data-theme] {
+  --w-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --w-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Widgets saved from Claude (convolution explorer, delta approximations) */
+  --font-sans: var(--w-sans);
+  --font-anthropic-sans: var(--w-sans);
+  --page-bg: var(--w-bg);
+  --surface-0: var(--w-bg);
+  --surface-1: var(--w-bg);
+  --surface-2: var(--w-card);
+  --surface-3: var(--w-card);
+  --text-primary: var(--w-text);
+  --text-secondary: var(--w-muted);
+  --text-muted: var(--w-muted);
+  --border: var(--w-rule);
+  --border-strong: var(--w-rule-strong);
+  --border-stronger: var(--w-muted);
+  --fill-field: var(--w-card);
+  --fill-accent: var(--w-accent);
+  --border-accent: var(--w-accent);
+  --text-accent: var(--w-accent);
+
+  /* LTI system explorer */
+  --bg: var(--w-bg);
+  --panel: var(--w-card);
+  --ink: var(--w-text);
+  --muted: var(--w-muted);
+  --line: var(--w-rule);
+  --grid: var(--w-rule);
+  --axis: var(--w-muted);
+  --ghost: var(--w-muted);
+  --chip: var(--w-bg);
+  --chip-on: var(--w-accent);
+  --chip-on-ink: var(--w-bg);
+}
+
+html:root[data-theme] body {
+  background: var(--w-bg);
+  color: var(--w-text);
+  font-family: var(--w-sans);
+}
+html:root[data-theme] input[type="checkbox"],
+html:root[data-theme] input[type="radio"],
+html:root[data-theme] input[type="range"] { accent-color: var(--w-accent); }
+html:root[data-theme] select {
+  background-color: var(--w-card);
+  color: var(--w-text);
+  border: 1px solid var(--w-rule-strong);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-family: var(--w-sans);
+}
+
+/* Title at the top of each widget: the course in small capitals, then the widget's name in the
+   site's serif, as on the site's own pages */
+html:root[data-theme] .widget-course {
+  margin: 0 0 0.2rem;
+  font-family: var(--w-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--w-accent);
+}
+html:root[data-theme] .widget-title {
+  margin: 0 0 1rem;
+  font-family: var(--w-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: normal;
+  color: var(--w-text);
+}

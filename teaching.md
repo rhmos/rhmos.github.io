@@ -40,11 +40,11 @@ leading tutorial groups for students of mathematics, physics, engineering, compu
         <summary class="course-summary">{{ course_summary }}</summary>
         <div class="course-body">
           <div class="course-desc">{{ course.description | markdownify }}</div>
-          {%- if course.notes or course.handwritten or course.sheets %}
+          {%- if course.notes or course.handwritten or course.widgets or course.sheets %}
           {%- comment %} Each file links only once it is in the site; until then it shows as coming soon. {% endcomment %}
           <div class="course-materials">
-            {%- if course.notes or course.handwritten %}
-            {%- comment %} The typed notes on the left, the handwritten ones on the right {% endcomment %}
+            {%- if course.notes or course.handwritten or course.widgets %}
+            {%- comment %} The typed notes on the left; on the right, a dropdown each for the handwritten notes and the widgets {% endcomment %}
             <div class="course-notes-row">
               {%- if course.notes %}
               {%- assign found = site.static_files | where: "path", course.notes %}
@@ -54,25 +54,51 @@ leading tutorial groups for students of mathematics, physics, engineering, compu
               <span class="course-notes is-pending">{% include download-icon.html %}Lecture notes <span class="pending-note">coming soon</span></span>
               {%- endif %}
               {%- endif %}
-              {%- if course.handwritten %}
-              {%- comment %} Pick a lecture, then download its notes; lectures not yet in the site are listed greyed out {% endcomment %}
-              {%- assign first_lecture = nil %}
-              <div class="handwritten-picker">
-                <select class="handwritten-select" aria-label="Lecture for the handwritten notes">
-                  {%- for lecture in course.handwritten %}
-                  {%- assign found = site.static_files | where: "path", lecture.file %}
-                  {%- if found.size > 0 %}
-                  {%- unless first_lecture %}{% assign first_lecture = lecture.file %}{% endunless %}
-                  <option value="{{ lecture.file | relative_url }}">{{ lecture.title }}</option>
+              {%- if course.handwritten or course.widgets %}
+              <div class="course-pickers">
+                {%- if course.handwritten %}
+                {%- comment %} Pick a lecture, then download its notes; lectures not yet in the site are listed greyed out {% endcomment %}
+                {%- assign first_lecture = nil %}
+                <div class="picker">
+                  <select class="picker-select" aria-label="Lecture for the handwritten notes">
+                    {%- for lecture in course.handwritten %}
+                    {%- assign found = site.static_files | where: "path", lecture.file %}
+                    {%- if found.size > 0 %}
+                    {%- unless first_lecture %}{% assign first_lecture = lecture.file %}{% endunless %}
+                    <option value="{{ lecture.file | relative_url }}">{{ lecture.title }}</option>
+                    {%- else %}
+                    <option disabled>{{ lecture.title }} (coming soon)</option>
+                    {%- endif %}
+                    {%- endfor %}
+                  </select>
+                  {%- if first_lecture %}
+                  <a class="picker-button" href="{{ first_lecture | relative_url }}" download>{% include download-icon.html %}Handwritten notes</a>
                   {%- else %}
-                  <option disabled>{{ lecture.title }} (coming soon)</option>
+                  <span class="picker-button is-pending">{% include download-icon.html %}Handwritten notes</span>
                   {%- endif %}
-                  {%- endfor %}
-                </select>
-                {%- if first_lecture %}
-                <a class="handwritten-download" href="{{ first_lecture | relative_url }}" download>{% include download-icon.html %}Handwritten notes</a>
-                {%- else %}
-                <span class="handwritten-download is-pending">{% include download-icon.html %}Handwritten notes</span>
+                </div>
+                {%- endif %}
+                {%- if course.widgets %}
+                {%- comment %} Pick a widget, then open it in a new tab {% endcomment %}
+                {%- assign first_widget = nil %}
+                <div class="picker">
+                  <select class="picker-select" aria-label="Interactive widget">
+                    {%- for widget in course.widgets %}
+                    {%- assign found = site.static_files | where: "path", widget.file %}
+                    {%- if found.size > 0 %}
+                    {%- unless first_widget %}{% assign first_widget = widget.file %}{% endunless %}
+                    <option value="{{ widget.file | relative_url }}">{{ widget.title }}</option>
+                    {%- else %}
+                    <option disabled>{{ widget.title }} (coming soon)</option>
+                    {%- endif %}
+                    {%- endfor %}
+                  </select>
+                  {%- if first_widget %}
+                  <a class="picker-button" href="{{ first_widget | relative_url }}" target="_blank" rel="noopener">{% include external-icon.html %}Open widget</a>
+                  {%- else %}
+                  <span class="picker-button is-pending">{% include external-icon.html %}Open widget</span>
+                  {%- endif %}
+                </div>
                 {%- endif %}
               </div>
               {%- endif %}
@@ -158,9 +184,9 @@ leading tutorial groups for students of mathematics, physics, engineering, compu
     });
   });
 
-  // The handwritten notes' Download button fetches whichever lecture is picked in the dropdown
-  document.querySelectorAll('.handwritten-picker').forEach(function (picker) {
-    var select = picker.querySelector('select'), link = picker.querySelector('a.handwritten-download');
+  // Each dropdown's button (handwritten notes, widgets) links to whichever item is picked
+  document.querySelectorAll('.picker').forEach(function (picker) {
+    var select = picker.querySelector('select'), link = picker.querySelector('a.picker-button');
     if (!link) return;
     function sync() { link.href = select.value; }
     select.addEventListener('change', sync);

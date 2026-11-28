@@ -999,13 +999,15 @@ a.course-notes:hover { background: transparent; color: var(--accent); }
 .course-sheets a { text-decoration: none; }
 .course-sheets a:hover { text-decoration: underline; }
 .course-sheets .is-pending { color: var(--muted); }
-/* Lecture notes on the left and, flush right on the same line, the handwritten notes: a lecture
-   dropdown and a download button beside it. On a narrow card the two wrap onto separate lines. */
-.course-notes-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; }
-.handwritten-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-left: auto; }
-.handwritten-select {
+/* Lecture notes on the left and, flush right on the same line, the dropdowns stacked one above
+   the other: the handwritten notes and the widgets, each with its button beside it. Equal widths
+   keep the dropdowns and buttons in columns. On a narrow card the two sides wrap onto separate lines. */
+.course-notes-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.6rem 1rem; }
+.course-pickers { display: grid; gap: 0.5rem; margin-left: auto; }
+.picker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.picker-select {
   appearance: none;
-  min-width: 9rem;
+  width: 12rem;
   padding: 0.35rem 2rem 0.35rem 0.8rem;
   border: 1px solid var(--rule);
   border-radius: 999px;
@@ -1016,12 +1018,14 @@ a.course-notes:hover { background: transparent; color: var(--accent); }
   font-size: 0.84rem;
   cursor: pointer;
 }
-.handwritten-select:hover { border-color: var(--accent); }
-.handwritten-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.handwritten-download {
+.picker-select:hover { border-color: var(--accent); }
+.picker-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.picker-button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
+  min-width: 10.5rem;
   padding: 0.35rem 0.9rem;
   border: 1px solid var(--accent);
   border-radius: 999px;
@@ -1031,8 +1035,8 @@ a.course-notes:hover { background: transparent; color: var(--accent); }
   font-weight: 500;
   text-decoration: none;
 }
-a.handwritten-download:hover { background: var(--accent); color: var(--bg); }
-.handwritten-download.is-pending { border-style: dashed; border-color: var(--rule); color: var(--muted); }
+a.picker-button:hover { background: var(--accent); color: var(--bg); }
+.picker-button.is-pending { border-style: dashed; border-color: var(--rule); color: var(--muted); }
 /* Solutions switch beside the "Problem sheets" title: while it is on, each sheet that has a
    version with solutions shows that instead */
 .course-sheets-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1rem 0 0.4rem; }
