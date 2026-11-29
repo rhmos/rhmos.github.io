@@ -91,6 +91,8 @@
           file: /assets/widgets/transform-methods/delta-approximations.html
         - title: LTI system explorer
           file: /assets/widgets/transform-methods/lti-explorer.html
+        - title: Heat equation visualiser
+          file: /assets/widgets/transform-methods/heat_explorer.html
       sheets:
         - title: Problem sheet 1
           file: /assets/files/transform-methods/problem-sheet-1.pdf
