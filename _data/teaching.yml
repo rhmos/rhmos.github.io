@@ -84,6 +84,8 @@
           file: /assets/files/transform-methods/lecture-10-handwritten.pdf
         - title: Lecture 11
           file: /assets/files/transform-methods/lecture-11-handwritten.pdf
+        - title: Lecture 12
+          file: /assets/files/transform-methods/lecture-12-handwritten.pdf
       widgets:
         - title: Convolution explorer
           file: /assets/widgets/transform-methods/convolution-explorer.html
@@ -93,6 +95,8 @@
           file: /assets/widgets/transform-methods/lti-explorer.html
         - title: Heat equation visualiser
           file: /assets/widgets/transform-methods/heat_explorer.html
+        - title: Wave equation visualiser
+          file: /assets/widgets/transform-methods/wave_explorer.html
       sheets:
         - title: Problem sheet 1
           file: /assets/files/transform-methods/problem-sheet-1.pdf
