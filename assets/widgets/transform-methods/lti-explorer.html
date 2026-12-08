@@ -573,6 +573,7 @@ function init() {
 
   new ResizeObserver(() => update()).observe($('cout'));
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', update);
+  window.addEventListener('resize', update);   // also sent by ../widget-theme.js when the theme changes
 
   renderInfo(); update();
 }
