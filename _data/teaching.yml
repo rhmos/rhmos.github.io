@@ -86,6 +86,16 @@
           file: /assets/files/transform-methods/lecture-11-handwritten.pdf
         - title: Lecture 12
           file: /assets/files/transform-methods/lecture-12-handwritten.pdf
+        - title: Lecture 13
+          file: /assets/files/transform-methods/lecture-13-handwritten.pdf
+        - title: Lecture 14
+          file: /assets/files/transform-methods/lecture-14-handwritten.pdf
+        - title: Lecture 15
+          file: /assets/files/transform-methods/lecture-15-handwritten.pdf
+        - title: Lecture 16
+          file: /assets/files/transform-methods/lecture-16-handwritten.pdf
+        - title: Lecture 17
+          file: /assets/files/transform-methods/lecture-17-handwritten.pdf
       widgets:
         - title: Convolution explorer
           file: /assets/widgets/transform-methods/convolution-explorer.html
@@ -97,6 +107,8 @@
           file: /assets/widgets/transform-methods/heat_explorer.html
         - title: Wave equation visualiser
           file: /assets/widgets/transform-methods/wave_explorer.html
+        - title: Population dynamics explorer
+          file: /assets/widgets/transform-methods/harvest-explorer.html
       sheets:
         - title: Problem sheet 1
           file: /assets/files/transform-methods/problem-sheet-1.pdf
